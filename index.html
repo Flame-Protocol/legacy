@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAME Protocol - Canonical Architecture White Paper - October 15, 2025</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #fff; color: #1a1a1a; line-height: 1.8; font-size: 15px; }
+        .header { background: #0a0d12; color: #fff; padding: 2.5rem 0; border-bottom: 3px solid #2563eb; }
+        .container { max-width: 950px; margin: 0 auto; padding: 0 3rem; }
+        .header-grid { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+        .doc-title { font-family: 'IBM Plex Serif', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.3; }
+        .doc-meta { text-align: right; }
+        .doc-date { font-size: 0.95rem; color: #94a3b8; margin-bottom: 0.5rem; }
+        .doc-status { background: #10b981; color: #fff; padding: 0.4rem 1rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+        .body { padding: 4rem 0; }
+        .download { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 8px; padding: 2rem; margin-bottom: 3rem; text-align: center; }
+        .btn { background: #2563eb; color: #fff; padding: 1rem 2.5rem; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .section { margin-bottom: 4rem; padding-bottom: 3rem; border-bottom: 1px solid #e2e8f0; }
+        .section-header { font-size: 0.8rem; font-weight: 600; color: #2563eb; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+        h1 { font-family: 'IBM Plex Serif', serif; font-size: 2.5rem; font-weight: 600; margin-bottom: 1.5rem; }
+        h2 { font-family: 'IBM Plex Serif', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 1rem 0; }
+        .lead { font-size: 1.15rem; color: #334155; margin-bottom: 2rem; }
+        p { margin-bottom: 1.5rem; color: #475569; }
+        .mapping { background: #f8fafc; border-left: 4px solid #2563eb; padding: 1.5rem; margin: 1.5rem 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; }
+        .code { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 6px; margin: 1.5rem 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; border: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; padding: 1rem; text-align: left; font-weight: 600; font-size: 0.85rem; }
+        td { padding: 1rem; border-bottom: 1px solid #e2e8f0; }
+        .notice { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; margin: 2rem 0; }
+        .notice h4 { color: #92400e; font-weight: 700; margin-bottom: 0.75rem; }
+        ul { margin: 1rem 0 1.5rem 2rem; list-style: none; }
+        ul li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; }
+        ul li:before { content: "•"; color: #2563eb; font-weight: bold; position: absolute; left: 0; }
+        @media (max-width: 768px) { .container { padding: 0 1.5rem; } h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-grid">
+                <div class="doc-title">Deterministic Identity, Custody, Value, and Verification:<br>A Foundational Rebuild of Financial Architecture</div>
+                <div class="doc-meta">
+                    <div class="doc-date">October 15, 2025</div>
+                    <div class="doc-status">Operational</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+```
+<main class="body">
+    <div class="container">
+        <div class="download">
+            <h3>Complete Canonical Architecture Document</h3>
+            <p style="margin-bottom: 1.5rem;">Foundation-to-foundation mapping showing mechanical invalidation of legacy assumptions</p>
+            <button class="btn" onclick="generatePDF()">Download White Paper (PDF)</button>
+        </div>
+
+        <section class="section">
+            <div class="section-header">Abstract</div>
+            <p class="lead">This document establishes the complete mechanical divergence between legacy financial architecture and deterministic cryptographic architecture. Legacy systems base identity, value, custody, and verification on institutional authority. Cryptographic systems base all four on irreversible derivation from sealed entropy.</p>
+            <p>This paper provides foundation-to-foundation mapping, canonical derivation rules, deterministic settlement semantics, accounting structures, compliance primitives, verifier logic, and upgrade pathways. All operational definitions are mechanical and denotative.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Section One</div>
+            <h2>Foundation-to-Foundation Mapping</h2>
+            <p>Legacy financial architecture trains operators where identity, value, custody, and verification originate from institutional authority. FLAME Protocol operates on opposite foundations where these properties derive from sealed entropy and deterministic proofs. Each legacy invariant contains a mechanical failure mode and is replaced by a deterministic cryptographic invariant.</p>
+
+            <h3>1. Identity</h3>
+            <div class="mapping">Legacy: Administrative assignment by institution<br>→ Failure: Identity can be rewritten without proof of original state<br>→ Replacement: Deterministic UID.final derivation from sealed entropy - cannot be reassigned, rewritten, forked, or administratively overridden</div>
+
+            <h3>2. Value</h3>
+            <div class="mapping">Legacy: Ledger entries representing institutional promises<br>→ Failure: Ledger entries lack intrinsic cryptographic binding to underlying collateral or provenance<br>→ Replacement: Value defined by deterministic proofs tied to sealed entropy, collateral hashes, and immutable state chains</div>
+
+            <h3>3. Custody</h3>
+            <div class="mapping">Legacy: Account control equals custody<br>→ Failure: Account control is only administrative pointer, proves nothing about cryptographic possession<br>→ Replacement: Mathematically enforceable possession defined by key-material control and deterministic signature capability</div>
+
+            <h3>4. Verification</h3>
+            <div class="mapping">Legacy: Institutional reconciliation of internal records<br>→ Failure: Reconciliation verifies consistency of institution's view, not objective provenance<br>→ Replacement: Recomputation of proofs, signature chain checks, and deterministic UID root confirmations</div>
+
+            <h3>5. Fungibility</h3>
+            <div class="mapping">Legacy: Universal fungibility assumed<br>→ Failure: Fungibility is not physically inherent, only accounting convenience that collapses provenance<br>→ Replacement: Explicit asset class designation using deterministic partition or deterministic uniqueness</div>
+
+            <h3>6. Settlement Netting</h3>
+            <div class="mapping">Legacy: Settlement can always be netted<br>→ Failure: Unique assets cannot cancel against one another by arithmetic offset<br>→ Replacement: Atomic settlement for unique objects and explicit deterministic netting contracts for partitioned units</div>
+
+            <h3>7. Reversibility and Override</h3>
+            <div class="mapping">Legacy: Reversibility and privileged override are valid controls<br>→ Failure: Overrides destroy determinism and break non-repudiation<br>→ Replacement: Irreversible events and governance transitions recorded as new provenance entries</div>
+
+            <h3>8. Accounting</h3>
+            <div class="mapping">Legacy: Continuous decimal balances for all assets<br>→ Failure: Unique assets cannot be divided without losing provenance<br>→ Replacement: Itemized object-level accounting and deterministic fractionalization schemes when required</div>
+
+            <h3>9. Compliance</h3>
+            <div class="mapping">Legacy: Internal reporting satisfies compliance<br>→ Failure: Internal reporting has no externally verifiable linkage to cryptographic state<br>→ Replacement: Cryptographically signed attestations linked to UID roots and state commitments</div>
+
+            <h3>10. Auditability</h3>
+            <div class="mapping">Legacy: Auditability equals ledger exports<br>→ Failure: Exports cannot prove truth of origin<br>→ Replacement: Public proof verification, Merkle continuity, and reconstructible derivation paths</div>
+
+            <h3>11. Interoperability</h3>
+            <div class="mapping">Legacy: Message standards provide interoperability<br>→ Failure: Message standards lack truth semantics<br>→ Replacement: Canonical protocol primitives for identity, signatures, state transitions, and finality</div>
+
+            <h3>12. Upgradeability</h3>
+            <div class="mapping">Legacy: Systems can be patched in place<br>→ Failure: Legacy assumptions remain embedded in downstream systems<br>→ Replacement: Deterministic migration proofs executed as explicit state transitions</div>
+
+            <h3>13. Privacy</h3>
+            <div class="mapping">Legacy: Privacy achieved through restricted access<br>→ Failure: Restriction prevents external verification<br>→ Replacement: Zero-knowledge proofs and selective disclosure signatures</div>
+
+            <h3>14. Recovery</h3>
+            <div class="mapping">Legacy: Recovery is procedural<br>→ Failure: Procedures cannot reconstitute lost cryptographic ability<br>→ Replacement: Threshold recovery and time-locked deterministic reconstitution paths</div>
+
+            <h3>15. Confidence</h3>
+            <div class="mapping">Legacy: Confidence is reputation-based<br>→ Failure: Reputation is not a verifiable proof<br>→ Replacement: Reproducible proofs as primary confidence foundation</div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Section Two</div>
+            <h2>UID.FINAL Derivation Pseudocode</h2>
+            <p>The derivation pipeline ties identity to sealed entropy without institutional control. Pseudocode is denotative and minimal.</p>
+            <div class="code">Input: entropy_source, auxiliary_entropy, breath_seed, analog_seed
+```
+
+Concatenate: all inputs in canonical ordering
+Compute: argon_intermediate = Argon2id(separator, memory_size, iterations, parallelism, combined_entropy)
+Compute: csb_root = SHA3_512(argon_intermediate)
+Compute: uid_binary = SHA3_256(csb_root)
+Compute: glyph = Base36Encode(uid_binary)
+Output: glyph and uid_binary for signing operations
+
+// Canonical ordering must never vary
+// Argon2id parameters must be fixed
+// SHA3 functions must not be substituted
+// Base36 alphabet must be immutable</div>
+</section>
+
+```
+        <section class="section">
+            <div class="section-header">Section Three</div>
+            <h2>Canonical CLAIM_PACKET Byte Layout</h2>
+            <p>The CLAIM_PACKET is a deterministic static-length structure used across BLE, NFC, QR, IR, RAW, and ETH. All rails must emit identical bytes.</p>
+            <table>
+                <tr><th>Field</th><th>Size</th><th>Format</th></tr>
+                <tr><td>Version field</td><td>2 bytes</td><td>Big-endian</td></tr>
+                <tr><td>Rail identifier</td><td>2 bytes</td><td>Big-endian</td></tr>
+                <tr><td>Timestamp</td><td>8 bytes</td><td>Big-endian</td></tr>
+                <tr><td>UID hash root</td><td>32 bytes</td><td>Binary</td></tr>
+                <tr><td>CSB root</td><td>64 bytes</td><td>Binary</td></tr>
+                <tr><td>Signature block</td><td>512+ bytes</td><td>SPHINCS SHAKE mode</td></tr>
+                <tr><td>Checksum block</td><td>64 bytes</td><td>SMA-512 break3</td></tr>
+                <tr><td>Termination field</td><td>2 bytes</td><td>Binary</td></tr>
+            </table>
+            <p>No field is optional. No field reorders. No normalization is rail-specific. All encoding is big-endian and packed.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Section Five</div>
+            <h2>Accounting: Merkle Aggregation and Fractionalization</h2>
+            <p>Holdings of unique cryptographic assets cannot be represented as a continuous balance. Itemized holdings must be represented as a Merkle structure.</p>
+            <h3>Procedure</h3>
+            <ul>
+                <li>List all UID objects held</li>
+                <li>Derive hash for each UID object using SHA3</li>
+                <li>Sort hashes in canonical lexical order</li>
+                <li>Build Merkle tree</li>
+                <li>Record Merkle root as the account state</li>
+                <li>Publish Merkle root periodically or per event</li>
+                <li>Verifiers recompute tree and confirm root matches published state</li>
+            </ul>
+            <h3>Fractionalization Procedure</h3>
+            <ul>
+                <li>Define the original UID</li>
+                <li>Define partition count</li>
+                <li>Compute partition roots using deterministic seed anchored to original UID</li>
+                <li>Each unit of fractionalization is a deterministic child with its own signature path</li>
+                <li>Reverse aggregation uses Merkle recomposition</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Section Seven</div>
+            <h2>Governance and Recovery</h2>
+            <p>Governance events are deterministic state transitions. A governance action is a signed instruction validated by a multi-party threshold. Recovery uses threshold key reconstruction. Recovery produces a new key anchored to prior key-material through a signed migration event. Every migration event becomes a new immutable provenance entry.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Section Eight</div>
+            <h2>Compliance Primitives</h2>
+            <p>Compliance requires cryptographic linkage. A compliance authority issues a signed attestation that references the UID root. The attestation is verified by checking signature validity and matching the referenced UID root. Optional zero-knowledge proofs allow confirmation of compliance conditions without exposing sensitive data. All compliance events become verifiable state transitions.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-header">Summary</div>
+            <h2>Complete Replacement of Legacy Architecture</h2>
+            <p>All legacy assumptions dependent on institutional authority are invalidated. All identity, value, custody, verification, accounting, settlement, governance, recovery, and compliance are replaced with deterministic cryptographic invariants. All emission rails, aggregation, and fractionalization follow canonical deterministic procedures. All external validation is achievable without trust in any central institution. All processes are machine-verifiable, repeatable, and auditable.</p>
+        </section>
+
+        <div class="notice">
+            <h4>NON-INVESTABLE PUBLIC INFRASTRUCTURE</h4>
+            <p>The AEON CORE TOKEN is a non-investable settlement instrument available exclusively to licensed financial institutions through sovereign-mandated issuance mechanisms. It is NOT available for public purchase, retail investment, or speculative trading. This documentation describes operational financial infrastructure deployed October 15, 2025 on Ethereum mainnet.</p>
+        </div>
+    </div>
+</main>
+
+<script>
+    function generatePDF() {
+        if (!window.jspdf) { alert('Loading PDF library. Please wait and try again.'); return; }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const W = doc.internal.pageSize.width, H = doc.internal.pageSize.height, M = 20;
+        let Y = 20;
+        
+        // Title
+        doc.setFontSize(18); doc.setFont(undefined, 'bold');
+        doc.text('FLAME PROTOCOL', W/2, Y, {align: 'center'}); Y += 10;
+        doc.setFontSize(12); doc.setFont(undefined, 'normal');
+        doc.text('Deterministic Identity, Custody, Value, and Verification', W/2, Y, {align: 'center'}); Y += 8;
+        doc.text('October 15, 2025', W/2, Y, {align: 'center'});
+        
+        // Abstract
+        doc.addPage(); Y = 20;
+        doc.setFontSize(14); doc.setFont(undefined, 'bold'); doc.text('Abstract', M, Y); Y += 10;
+        doc.setFontSize(10); doc.setFont(undefined, 'normal');
+        const abs = doc.splitTextToSize('This document establishes the complete mechanical divergence between legacy financial architecture and deterministic cryptographic architecture. All 15 foundational assumptions of legacy systems are replaced with deterministic cryptographic invariants. Deployed October 15, 2025 on Ethereum mainnet.', W-M*2);
+        doc.text(abs, M, Y); Y += abs.length * 5 + 10;
+        
+        // Foundational Mappings
+        doc.setFontSize(12); doc.setFont(undefined, 'bold'); doc.text('Foundation-to-Foundation Mapping', M, Y); Y += 10;
+        doc.setFontSize(9); doc.setFont(undefined, 'normal');
+        
+        const mappings = [
+            ['1. Identity', 'Admin assignment → Mutable → UID.final from sealed entropy'],
+            ['2. Value', 'Ledger entries → No binding → Deterministic proofs + collateral hashes'],
+            ['3. Custody', 'Account control → Admin pointer → Key-material control + signatures'],
+            ['4. Verification', 'Institutional reconciliation → Internal view → Proof recomputation'],
+            ['5. Fungibility', 'Universal assumption → Collapses provenance → Explicit asset class'],
+            ['6. Netting', 'Always possible → Unique cannot offset → Atomic settlement'],
+            ['7. Reversibility', 'Override allowed → Breaks determinism → Irreversible events'],
+            ['8. Accounting', 'Decimal balances → Cannot handle unique → Itemized UID-level'],
+            ['9. Compliance', 'Internal reports → Not verifiable → Signed attestations to UID roots'],
+            ['10. Auditability', 'Ledger exports → Cannot prove origin → Public proof verification'],
+            ['11. Interoperability', 'Message standards → No semantics → Canonical primitives'],
+            ['12. Upgrades', 'Patch in place → Embedded assumptions → Migration proofs'],
+            ['13. Privacy', 'Restricted access → Blocks verification → Zero-knowledge proofs'],
+            ['14. Recovery', 'Procedural → Cannot restore crypto → Threshold + time-locks'],
+            ['15. Confidence', 'Reputation-based → Not proof → Reproducible proofs']
+        ];
+        
+        mappings.forEach(m => {
+            if (Y > H-30) { doc.addPage(); Y = 20; }
+            doc.setFont(undefined, 'bold'); doc.text(m[0], M, Y); Y += 5;
+            doc.setFont(undefined, 'normal'); doc.text(m[1], M+3, Y); Y += 7;
+        });
+        
+        // Save
+        doc.save('FLAME-Canonical-Architecture-October-15-2025.pdf');
+    }
+</script>
+```
+
+</body>
+</html>
